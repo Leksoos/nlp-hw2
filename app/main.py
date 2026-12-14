@@ -56,7 +56,6 @@ async def ask(
     settings: Settings = Depends(get_runtime_settings),
     client: AsyncOpenAI = Depends(get_openai_client),
 ) -> AskResponse:
-    """Проксирует пользовательский запрос в OpenAI-совместимый chat completions."""
     try:
         completion = await client.chat.completions.create(
             model=settings.model,
