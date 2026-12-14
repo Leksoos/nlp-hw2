@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 
@@ -26,7 +27,7 @@ def _read_env(name: str) -> str:
 def get_settings() -> Settings:
     """Читает настройки из окружения и проверяет обязательные поля."""
     # override=False сохраняет значения, переданные через docker --env-file
-    load_dotenv(override=False)
+    load_dotenv(dotenv_path=Path.cwd() / ".env", override=False)
 
     api_key = _read_env("API_KEY")
     base_url = _read_env("BASE_URL").rstrip("/")
